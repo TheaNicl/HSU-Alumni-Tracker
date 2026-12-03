@@ -1,0 +1,163 @@
+body{
+    overflow: hidden;
+    margin: 0;
+}
+video{
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: -1;
+}
+
+.title-text h1{
+    font-family: "Marcellus", serif;
+    font-size: 30px;
+    width: 100%;
+    height: 10%;
+    right: 140;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+    letter-spacing: 2px;
+    text-align: left;
+    padding-left: 1340px;
+    padding-top: 80px;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+  }
+  .title-text h2{
+    font-family: "cormorant garamong";
+    font-size: 20px;
+    width: 100%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+    letter-spacing: 2px;
+    text-align: left;
+    padding-left: 1370px;
+    padding-top: 126px;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+  }
+  .container img {
+    position: absolute;
+    width: 280px;
+    height: 250px;
+    object-fit: cover;
+    top: 40px;
+    left: 1130px;
+    position: fixed;
+  }
+  .card img {
+    position: absolute;
+    width: 1200px;
+    height: 600px;
+    object-fit: fill;
+    top: 300px;
+    left: 1020px;
+  }
+  .card h1{
+    font-family: "Marcellus", serif;
+    font-size: 35px;
+    width: 100%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: white;
+    text-shadow: 
+    6px 1px 0 rgba(0, 0, 0, 0.925),   
+    0 0px 0 black,   
+    0 -0px 0 black;
+    letter-spacing: 2px;
+    text-align: left;
+    padding-left: 1310px;
+    padding-top: 310px;
+    position: fixed;
+    top: 70px;
+    z-index: 1;
+  }
+  .container1 {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    right: 310px;
+    bottom: 110px;
+    display: flex;
+    position: absolute;
+}
+
+/* Card styling */
+.azure-card {
+    position: relative;
+    background-color: #004aad; 
+    border-radius: 8px;
+    padding: 30px;
+    left: 50px;
+    bottom: 45px;
+}
+
+/* Input box */
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    padding: 12px;
+    border: 2px solid white;
+    border-radius: 35px;
+    font-size: 16px;
+    outline: none;
+    width: 550px; 
+    height: 60px;/* <--- Make sure input has width */
+    box-sizing: border-box;
+    background: #18256b;
+    color: white;
+}
+
+
+.input-box input:focus {
+    border-color: #0078d4;
+}
+
+/* Button styles */
+.button-class {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn, .btn1 {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 35px;
+    background-color: #18256b;
+    border: 2px solid white;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover, .btn1:hover {
+    background-color: #005ea2;
+}
+
+/* Error/message */
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}

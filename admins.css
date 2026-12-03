@@ -1,0 +1,942 @@
+*{
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration: none;
+    transition: .2s linear;
+}
+html{
+    font-family: 62.5%;
+    scroll-behavior:smooth;
+    scroll-padding-top: 6rem;
+}
+.title{
+  font-family: "Marcellus", serif;
+  font-size: 24px;
+  width: 100%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: #0e144a;
+  color: white;
+  letter-spacing: 2px;
+  text-align: left;
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  z-index: 1;
+  gap: 10px;
+}
+.title img {
+    max-width: 40px;     
+    height: auto;
+    display: block;
+}
+@media (max-width: 768px) {
+  .title {
+    font-size: 3vw;
+    padding: 30px;
+  }
+}
+/* Mobile specific */
+@media (max-width: 480px) {
+  .title {
+    font-size: 4vw;
+  }
+}
+input{    
+  display: none;
+  visibility: hidden;
+}
+.slide{
+  height: 100%;
+  width: 230px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: #0e144a;
+  transition: 0.5s ease;
+  transform: translateX(230px);
+  z-index: 2;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+}
+.bottom-text {
+  position: absolute;
+  bottom: 20px;
+  right: 3%;
+  padding-left: 28px;
+  width: 100%;
+  text-align: left;
+}
+ul li{
+  list-style: none;
+  margin: 15px 0;
+}
+ul li a{
+  font-family: "Cormorant Garamond";
+  color: #fff;
+  font-weight: 350px;
+  padding: 3px 0;
+  text-transform: capitalize;
+  text-decoration: none;
+  transition: 0.2s ease-out;
+  z-index: 1;
+}
+ul li a i{
+  width: 50px;
+  text-align: center;
+}
+.slide li a{
+  display: block; 
+  width: 100%; 
+  border-left: 5px solid; 
+  position: relative; 
+  text-decoration: none;
+  color: #ffffff;
+  box-sizing: border-box;  
+  -moz-box-sizing: border-box;  
+  -webkit-box-sizing: border-box;
+}
+.slide li a:hover{ border-bottom: 0px; color: #0e144a;}
+.slide li:first-child a{ border-left: 10px solid #ffffff; }
+.slide li:nth-child(2) a{ border-left: 10px solid #f7f7f7; }
+.slide li:nth-child(3) a{ border-left: 10px solid #ffffff; }
+.slide li:nth-child(4) a{ border-left: 10px solid #ffffff; }
+.slide li:nth-child(5) a{ border-left: 10px solid #ffffff; }
+.slide li:last-child a{ border-left: 10px solid #ffffff; }
+
+.slide li a:after { 
+content: "";
+height: 100%; 
+left: 0; 
+top: 0; 
+width: 0px;  
+position: absolute; 
+transition: all 0.3s ease 0s; 
+-webkit-transition: all 0.3s ease 0s; 
+z-index: -1;
+}
+
+.slide li a:hover:after{ width: 100%; }
+.slide li:first-child a:after{ background: #ffffff; }
+.slide li:nth-child(2) a:after{ background: #ffffff; }
+.slide li:nth-child(3) a:after{ background: #ffffff; }
+.slide li:nth-child(4) a:after{ background:  #ffffff; }
+.slide li:nth-child(5) a:after{background: #ffffff; }
+.slide li:last-child a:after{ background: #ffffff; }
+
+.navbar {
+  font-size: 23px;
+  padding: 24px 60px 30px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* push contents to the right */
+  position: fixed;
+  top: 10px;
+  right: 35px;
+  width: 100%;
+  z-index: 1;
+  background: transparent; /* optional */
+  
+}
+
+.navbar ul {
+  display: flex;
+}
+
+.navbar ul li {
+  list-style: none;
+  display: inline-block;
+  margin: 0 20px;
+  position: relative;
+}
+
+.navbar ul li a {
+  font-family: "Cormorant Garamond", serif;
+  text-decoration-thickness: 10px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.navbar ul li::after {
+  content: '';
+  height: 3px;
+  width: 0;
+  background: #fff;
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  transition: 0.5s;
+}
+
+.navbar ul li:hover::after {
+  width: 100%;
+}
+
+input{
+  display: none;
+  visibility: hidden;
+}
+.toggle{
+  display: flex;
+    position: fixed;
+    height: 30px;
+    width: 40px;
+    top: 30px;
+    right: 15px;
+    z-index: 3;
+    cursor: pointer;
+}
+#menuToggle{
+  top: 10px;
+}
+.toggle .common{
+    position: absolute;
+    height: 3px;
+    width: 25px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+.toggle .top_line{
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+.toggle .middle_line{
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+.toggle .bottom_line{
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+input:checked ~ .toggle .top_line{
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(45deg);
+}
+input:checked ~ .toggle .middle_line{
+    left: 2px;
+    top: 14px;
+    width: 25px;
+    transform: rotate(-45deg);
+}
+input:checked ~ .toggle .bottom_line{
+    opacity: 0;
+    transform: translateX(0px);
+}
+input:checked ~ .slide{
+    transform: translateX(0);
+}
+
+.home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url(try.png) no-repeat ;
+    background-position: center;
+    background-size: cover;
+    text-align: center;          
+}
+.home .content, .about-content {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+.home .content h1{
+  font-family: "cormorant garamond";
+    font-size: 110px;
+    color: #ffffff;
+    letter-spacing: 6px;
+}
+.home .content h2{
+    font-size: 40px;
+    color: #ffffff;
+    letter-spacing: 8px;
+}
+.arrow {
+    height: 20px;
+    width: 60px;
+    margin: 0 0 0 -40px;
+    line-height: 130px;
+    position: absolute;
+    left: 53%;
+    top:60%;
+    text-align: center;
+    font-size: 50px;
+    z-index: 100;
+    text-decoration: none;
+    color: white !important;
+    animation: avia_fade_move_down 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes avia_fade_move_down {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateY(10px);
+    }
+}
+@media (min-aspect-ratio: 16/9){
+  #home {
+    width: 100%;
+    height: auto;
+  }
+}
+@media (max-aspect-ratio: 16/9) {
+  #home {
+    width: auto;
+    height: 100%;
+  }
+}
+@media (max-width: 767px) {
+  #home {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+  }
+}
+.admin-section{
+  background:#fff;
+  height: 190vh;
+  position: relative;
+  background-size: cover;
+
+}
+.container {
+  position: absolute; /* key for overlay */
+  top: 5%;
+  left: 48%;
+  transform: translateX(-50%);
+  width: 18%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.image {
+  width: 100%;
+  height: auto;
+  box-shadow: none;
+}
+  .overlay {
+    position: fixed;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background-color: #111c4eba;
+    flex-wrap: wrap;
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    transition: .5s ease;
+  }
+  
+  .container:hover .overlay {
+    bottom: 0;
+    height: 100%;
+  }
+  
+  .text {
+    white-space: nowrap;
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+}
+
+.Second {
+  position: absolute; /* key for overlay */
+  top: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.image1 {
+  width: 100%;
+  height: auto;
+}
+  .overlay1 {
+    position: fixed;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background-color: #111c4eba;
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    transition: .5s ease;
+  }
+  
+  .Second:hover .overlay1 {
+    bottom: 0;
+    height: 100%;
+  }
+  
+  .text1 {
+    white-space: nowrap;
+    color: white;
+    font-size: 40px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+  
+}
+.third {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 60%;
+  transform: translateX(-390%);
+  width: 65%;
+  align-items: flex-start;
+}
+.image2 {
+  width: 100%;
+  height: auto;
+}
+  .overlay2 {
+    position: fixed;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    background-color: #111c4eba;
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    transition: .5s ease;
+  }
+  
+  .third:hover .overlay2 {
+    bottom: 0;
+    height: 100%;
+  }
+  
+  .text2 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.fourth {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 0;
+  transform: translateX(-180%);
+  width: 65%;
+}
+.image4 {
+  width: 100%;
+  height: auto;
+}
+.overlay4 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .fourth:hover .overlay4 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text4 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.fifth {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 0;
+  transform: translateX(-45%);
+  width: 65%;
+}
+.image5 {
+  width: 100%;
+  height: auto;
+}
+.overlay5 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .fifth:hover .overlay5 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text5 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.six {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 0;
+  transform: translateX(90%);
+  width: 65%;
+}
+.image6 {
+  width: 100%;
+  height: auto;
+}
+.overlay6 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .six:hover .overlay6 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text6 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.sev {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 0;
+  transform: translateX(230%);
+  width: 65%;
+}
+.image7 {
+  width: 100%;
+  height: auto;
+}
+.overlay7 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .sev:hover .overlay7 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text7 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.it {
+  position: absolute; /* key for overlay */
+  top: 220%;
+  left: 0;
+  transform: translateX(370%);
+  width: 65%;
+}
+.image8 {
+  width: 100%;
+  height: auto;
+}
+.overlay8 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .it:hover .overlay8 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text8 {
+    white-space: nowrap;
+    color: white;
+    font-size: 15px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.nen {
+  position: absolute; /* key for overlay */
+  top: 300%;
+  left: 8%;
+  transform: translateX(-190%);
+  width: 65%;
+}
+.image9 {
+  width: 100%;
+  height: auto;
+}
+.overlay9 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .nen:hover .overlay9 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text9 {
+    white-space: nowrap;
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+} 
+.ten {
+  position: absolute; /* key for overlay */
+  top: 300%;
+  left: 13%;
+  transform: translateX(-62%);
+  width: 65%;
+}
+.image10 {
+  width: 100%;
+  height: auto;
+
+}
+.overlay10 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .ten:hover .overlay10 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text10 {
+    white-space: nowrap;
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+}
+.ele {
+  position: absolute; /* key for overlay */
+  top: 300%;
+  left: 0;
+  transform: translateX(90%);
+  width: 65%;
+}
+.image11 {
+  width: 100%;
+  height: auto;
+}
+.overlay11 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .ele:hover .overlay11 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text11 {
+    white-space: nowrap;
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+}
+.tel {
+  position: absolute; /* key for overlay */
+  top: 300%;
+  left: 0;
+  transform: translateX(230%);
+  width: 65%;
+}
+.image12 {
+  width: 100%;
+  height: auto;
+}
+.overlay12 {
+  position: fixed;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background-color: #111c4eba;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  transition: .5s ease;
+}
+  .tel:hover .overlay12 {
+    bottom: 0;
+    height: 100%;
+  }
+  .text12 {
+    white-space: nowrap;
+    color: white;
+    font-size: 18px;
+    position: absolute;
+    overflow: hidden;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; /* Stack Dean and the small text */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 10px;
+    gap: 0.5rem;
+}
+.foot-logo img {
+  display: flex;
+  max-width: 70px;
+  padding-left: 10px;
+  gap: 2rem;
+} 
+.footer_info{
+width: 100%;
+height: 35vh;
+margin: 0 auto;
+display: flex;
+padding: 90px 0;
+background-color: #0e144a ;
+color: #fff;
+position: relative;
+}
+.footer_info {
+padding: 50px 0 0 0;
+}
+.end, .contact{
+width: 40%;
+}
+.end h1{
+font-family: "marcellus";
+font-size: 25px;
+padding-left: 10px;
+text-decoration-thickness: none;
+font-weight: none;
+}
+.end h2{
+font-family: "cormorant garamond";
+text-transform: uppercase ;
+font-size: 15px;
+padding-left: 5px;
+}
+.email h1{
+font-family: "cormorant garamond";
+text-transform: uppercase ;
+font-size: 30px;
+}
+.email h2{
+font-family: "cormorant garamond";
+text-transform: uppercase ;
+font-size: 20px;
+padding-right: 60px;
+justify-content: justify;
+}
+.contact h1{
+font-family: "cormorant garamond";
+text-transform: uppercase ;
+font-size: 30px;
+}
+.contact h2{
+font-family: "cormorant garamond";
+text-transform: uppercase ;
+font-size: 15px;
+padding-right: 10px;
+justify-content: justify;
+}
+h3{
+line-height: 20px;
+font-size: 15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
