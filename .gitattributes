@@ -1,4 +1,12 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
-* linguist-detectable=true
+
+*.php linguist-language=PHP
+*.css linguist-language=CSS
+
+*.png linguist-detectable=false
+*.jpg linguist-detectable=false
+*.jpeg linguist-detectable=false
+*.mp4 linguist-detectable=false
+
 *.hack linguist-detectable=false
 *.hh linguist-detectable=false
