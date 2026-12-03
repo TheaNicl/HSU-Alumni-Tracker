@@ -1,3 +1,4 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+* linguist-detectable=true
 *.hack linguist-detectable=false
 *.hh linguist-detectable=false
